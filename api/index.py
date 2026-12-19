@@ -1,20 +1,33 @@
-
 from flask import Flask, render_template, request
 import joblib
 import numpy as np
+import os
+import sys
+sys.path.append(os.path.abspath(".."))
 
 from feature_extraction import extract_features
 
 app = Flask(__name__)
 
+# Get the directory containing app.py
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 # Load URL model
-url_saved = joblib.load("models/phishing_url_model.pkl")
+url_model_path = os.path.join(
+    BASE_DIR, "models", "phishing_url_model.pkl"
+)
+
+url_saved = joblib.load(url_model_path)
 
 url_model = url_saved["model"]
 url_features = url_saved["features"]
 
 # Load Email model
-email_model = joblib.load("models/phishing_email_model.pkl")
+email_model_path = os.path.join(
+    BASE_DIR, "models", "phishing_email_model.pkl"
+)
+
+email_model = joblib.load(email_model_path)
 
 
 @app.route("/", methods=["GET", "POST"])
